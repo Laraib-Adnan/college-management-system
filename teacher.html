@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { margin:0; font-family: Arial; background:#f0f2f5; }
+    .header { background:#2c3e50; color:white; padding:15px; text-align:center; font-size:24px; position:relative; }
+    .profile-top { position:absolute; right:20px; top:5px; display:flex; align-items:center; cursor:pointer; }
+    .profile-avatar-top { width:50px; height:50px; border-radius:50%; background:#e74c3c; display:flex; align-items:center; justify-content:center; font-size:24px; color:white; box-shadow:0 2px 6px rgba(0,0,0,0.3); margin-right:10px; }
+    .profile-name-top { color:white; font-weight:bold; font-size:18px; }
+    .container { display:flex; height:calc(100vh - 60px); }
+    .sidebar { width:220px; background:#34495e; color:white; flex-direction:column; padding:20px; display:flex; }
+    .sidebar .avatar-container { display:flex; align-items:center; margin-bottom:20px; justify-content:center; flex-direction:column; }
+    .sidebar .avatar-container .profile-avatar { width:60px; height:60px; border-radius:50%; background:#9b59b6; display:flex; align-items:center; justify-content:center; font-size:24px; color:white; box-shadow:0 2px 6px rgba(0,0,0,0.3); margin-bottom:10px; }
+    .sidebar .avatar-container .profile-name { font-size:16px; font-weight:bold; text-align:center; }
+    .sidebar button{ margin-bottom:10px; padding:10px; border:none; background:#16a085; color:white; cursor:pointer; text-align:left; border-radius:5px; transition:0.3s; display:flex; align-items:center; }
+    .sidebar button i{ margin-right:10px; }
+    .sidebar button:hover{ background:#1abc9c; }
+    .content{ flex:1; padding:20px; overflow:auto; background:white; border-left:2px solid #ccc; }
+    table{ border-collapse: collapse; width:100%; margin-top:10px; }
+    table, th, td{ border:1px solid black; padding:8px; text-align:center; }
+    ul{ padding-left:20px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  Teacher Portal
+  <div class="profile-top" onclick="showProfile()">
+    <div class="profile-avatar-top" id="avatarTop">T</div>
+    <div class="profile-name-top" id="profileNameTop">Mr. Ahmed</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="sidebar">
+    <div class="avatar-container">
+      <div class="profile-avatar" id="sidebarAvatar">T</div>
+      <div class="profile-name" id="sidebarName">Mr. Ahmed</div>
+    </div>
+    <button onclick="showProfile()"><i class="fas fa-user"></i> Profile</button>
+    <button onclick="showStudents()"><i class="fas fa-users"></i> Students</button>
+    <button onclick="showGrades()"><i class="fas fa-graduation-cap"></i> Grades</button>
+    <button onclick="showAttendance()"><i class="fas fa-calendar-check"></i> Attendance</button>
+    <button onclick="showTimetable()"><i class="fas fa-table"></i> Timetable</button>
+    <button onclick="showNotices()"><i class="fas fa-bell"></i> Notices</button>
+    <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+  <div class="content" id="contentArea">
+    <h2>Welcome, Mr. Ahmed!</h2>
+    <p>Select an option from the left menu to start your dashboard.</p>
+  </div>
+</div>
+
+<script>
+var name = "Mr. Ahmed";
+document.getElementById("profileNameTop").innerText = name;
+document.getElementById("sidebarName").innerText = name;
+document.getElementById("avatarTop").innerText = name.charAt(0).toUpperCase();
+document.getElementById("sidebarAvatar").innerText = name.charAt(0).toUpperCase();
+
+var teacherData = {
+  "Mr. Ahmed": {
+    Class:"10th Grade",
+    Students:[
+      {Name:"Sara Khan", Roll:24, Grade:"A", Attendance:"92%"},
+      {Name:"Ali Ahmed", Roll:23, Grade:"B", Attendance:"95%"},
+      {Name:"Zoya Ali", Roll:25, Grade:"A-", Attendance:"89%"},
+      {Name:"Usman Shah", Roll:26, Grade:"B+", Attendance:"90%"},
+      {Name:"Hassan Khan", Roll:27, Grade:"A", Attendance:"94%"}
+    ],
+    Timetable:[
+      {Day:"Mon", Subjects:"Math, English, Computer"},
+      {Day:"Tue", Subjects:"Science, History"},
+      {Day:"Wed", Subjects:"Math, English"},
+      {Day:"Thu", Subjects:"Science, Computer"},
+      {Day:"Fri", Subjects:"History, PE"}
+    ],
+    Notices:["Submit grades by Friday","Meeting at 3pm"]
+  }
+};
+
+function showProfile(){
+  document.getElementById("contentArea").innerHTML = `<h2>Profile</h2>
+    <table>
+      <tr><th>Name</th><td>${name}</td></tr>
+      <tr><th>Class</th><td>${teacherData[name].Class}</td></tr>
+      <tr><th>Students Count</th><td>${teacherData[name].Students.length}</td></tr>
+    </table>`;
+}
+
+function showStudents(){
+  var html="<h2>Students</h2><table><tr><th>Name</th><th>Roll</th></tr>";
+  teacherData[name].Students.forEach(s=>{
+    html+=`<tr><td>${s.Name}</td><td>${s.Roll}</td></tr>`;
+  });
+  html+="</table>";
+  document.getElementById("contentArea").innerHTML = html;
+}
+
+function showGrades(){
+  var html="<h2>Grades</h2><table><tr><th>Name</th><th>Grade</th></tr>";
+  teacherData[name].Students.forEach(s=>{
+    html+=`<tr><td>${s.Name}</td><td>${s.Grade}</td></tr>`;
+  });
+  html+="</table>";
+  document.getElementById("contentArea").innerHTML = html;
+}
+
+function showAttendance(){
+  var html="<h2>Attendance</h2><table><tr><th>Name</th><th>Attendance</th></tr>";
+  teacherData[name].Students.forEach(s=>{
+    html+=`<tr><td>${s.Name}</td><td>${s.Attendance}</td></tr>`;
+  });
+  html+="</table>";
+  document.getElementById("contentArea").innerHTML = html;
+}
+
+function showTimetable(){
+  var table = `<h2>Timetable</h2><table><tr><th>Day</th><th>Subjects</th></tr>`;
+  teacherData[name].Timetable.forEach(d=>{ table += `<tr><td>${d.Day}</td><td>${d.Subjects}</td></tr>`; });
+  table += "</table>";
+  document.getElementById("contentArea").innerHTML = table;
+}
+
+function showNotices(){
+  var notices = teacherData[name].Notices;
+  var html="<h2>Notices</h2><ul>";
+  notices.forEach(n => html+=`<li>${n}</li>`);
+  html+="</ul>";
+  document.getElementById("contentArea").innerHTML = html;
+}
+
+function logout(){ window.location.href="index.html"; }
+
+document.getElementById("contentArea").innerHTML = `<h2>Welcome, ${name}!</h2>
+<p>Select an option from the left menu to start exploring your dashboard.</p>`;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>College Portal Login</title>
+  <style>
+    body { font-family: Arial; text-align:center; margin-top:50px; }
+    input { padding:10px; margin:10px; width:200px; }
+    button { padding:10px 20px; cursor:pointer; }
+    .login-box { margin-bottom:40px; border:1px solid #ccc; display:inline-block; padding:20px; border-radius:10px; }
+  </style>
+</head>
+<body>
+  <h1>College Management Portal</h1>
+
+  <div class="login-box">
+    <h3>Student Login</h3>
+    <input type="text" id="studentID" placeholder="Enter Username"><br>
+    <input type="password" id="studentPass" placeholder="Enter Password"><br>
+    <button onclick="studentLogin()">Login</button>
+  </div>
+
+  <div class="login-box">
+    <h3>Teacher Login</h3>
+    <input type="text" id="teacherID" placeholder="Enter Username"><br>
+    <input type="password" id="teacherPass" placeholder="Enter Password"><br>
+    <button onclick="teacherLogin()">Login</button>
+  </div>
+
+  <div class="login-box">
+    <h3>Admin Login</h3>
+    <input type="text" id="adminID" placeholder="Enter Username"><br>
+    <input type="password" id="adminPass" placeholder="Enter Password"><br>
+    <button onclick="adminLogin()">Login</button>
+  </div>
+
+<script>
+// Demo credentials
+var studentAccounts = {"ali":"123","sara":"456"};
+var teacherAccounts = {"mrkhan":"abc","msfatima":"def"};
+var adminAccounts = {"admin":"admin123"};
+
+function studentLogin(){
+  var id = document.getElementById("studentID").value;
+  var pass = document.getElementById("studentPass").value;
+  if(studentAccounts[id] && studentAccounts[id]===pass){
+    localStorage.setItem("currentUser", id);
+    localStorage.setItem("role","student");
+    window.location.href="student.html";
+  } else { alert("Invalid Student ID/Password"); }
+}
+
+function teacherLogin(){
+  var id = document.getElementById("teacherID").value;
+  var pass = document.getElementById("teacherPass").value;
+  if(teacherAccounts[id] && teacherAccounts[id]===pass){
+    localStorage.setItem("currentUser", id);
+    localStorage.setItem("role","teacher");
+    window.location.href="teacher.html";
+  } else { alert("Invalid Teacher ID/Password"); }
+}
+
+function adminLogin(){
+  var id = document.getElementById("adminID").value;
+  var pass = document.getElementById("adminPass").value;
+  if(adminAccounts[id] && adminAccounts[id]===pass){
+    localStorage.setItem("currentUser", id);
+    localStorage.setItem("role","admin");
+    window.location.href="admin.html";
+  } else { alert("Invalid Admin ID/Password"); }
+}
+</script>
+</body>
+</html>

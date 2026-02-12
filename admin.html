@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { margin:0; font-family: Arial; background:#f0f2f5; }
+    .header { background:#2c3e50; color:white; padding:15px; text-align:center; font-size:24px; position:relative; }
+    .profile-top { position:absolute; right:20px; top:5px; display:flex; align-items:center; cursor:pointer; }
+    .profile-avatar-top { width:50px; height:50px; border-radius:50%; background:#27ae60; display:flex; align-items:center; justify-content:center; font-size:24px; color:white; box-shadow:0 2px 6px rgba(0,0,0,0.3); margin-right:10px; }
+    .profile-name-top { color:white; font-weight:bold; font-size:18px; }
+    .container { display:flex; height:calc(100vh - 60px); }
+    .sidebar { width:220px; background:#34495e; color:white; flex-direction:column; padding:20px; display:flex; }
+    .sidebar .avatar-container { display:flex; align-items:center; margin-bottom:20px; justify-content:center; flex-direction:column; }
+    .sidebar .avatar-container .profile-avatar { width:60px; height:60px; border-radius:50%; background:#f39c12; display:flex; align-items:center; justify-content:center; font-size:24px; color:white; box-shadow:0 2px 6px rgba(0,0,0,0.3); margin-bottom:10px; }
+    .sidebar .avatar-container .profile-name { font-size:16px; font-weight:bold; text-align:center; }
+    .sidebar button{ margin-bottom:10px; padding:10px; border:none; background:#16a085; color:white; cursor:pointer; text-align:left; border-radius:5px; transition:0.3s; display:flex; align-items:center; }
+    .sidebar button i{ margin-right:10px; }
+    .sidebar button:hover{ background:#1abc9c; }
+    .content{ flex:1; padding:20px; overflow:auto; background:white; border-left:2px solid #ccc; }
+    table{ border-collapse: collapse; width:100%; margin-top:10px; }
+    table, th, td{ border:1px solid black; padding:8px; text-align:center; }
+    ul{ padding-left:20px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  Admin Portal
+  <div class="profile-top" onclick="showProfile()">
+    <div class="profile-avatar-top" id="avatarTop">A</div>
+    <div class="profile-name-top" id="profileNameTop">Admin</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="sidebar">
+    <div class="avatar-container">
+      <div class="profile-avatar" id="sidebarAvatar">A</div>
+      <div class="profile-name" id="sidebarName">Admin</div>
+    </div>
+    <button onclick="showProfile()"><i class="fas fa-user"></i> Profile</button>
+    <button onclick="manageStudents()"><i class="fas fa-users"></i> Manage Students</button>
+    <button onclick="manageTeachers()"><i class="fas fa-chalkboard-teacher"></i> Manage Teachers</button>
+    <button onclick="showReports()"><i class="fas fa-chart-line"></i> Reports</button>
+    <button onclick="showTimetable()"><i class="fas fa-table"></i> Timetable</button>
+    <button onclick="showNotices()"><i class="fas fa-bell"></i> Notices</button>
+    <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+  <div class="content" id="contentArea">
+    <h2>Welcome, Admin!</h2>
+    <p>Select an option from the left menu to manage the portal.</p>
+  </div>
+</div>
+
+<script>
+var name = "Admin";
+document.getElementById("profileNameTop").innerText = name;
+document.getElementById("sidebarName").innerText = name;
+document.getElementById("avatarTop").innerText = name.charAt(0).toUpperCase();
+document.getElementById("sidebarAvatar").innerText = name.charAt(0).toUpperCase();
+
+var adminData = {
+  Students:[
+    {Name:"Sara Khan", Roll:24, Class:"10th", Grade:"A", Attendance:"92%"},
+    {Name:"Ali Ahmed", Roll:23, Class:"10th", Grade:"B", Attendance:"95%"},
+    {Name:"Zoya Ali", Roll:25, Class:"10th", Grade:"A-", Attendance:"89%"},
+    {Name:"Usman Shah", Roll:26, Class:"10th", Grade:"B+", Attendance:"90%"},
+    {Name:"Hassan Khan", Roll:27, Class:"10th", Grade:"A", Attendance:"94%"},
+    {Name:"Fatima Noor", Roll:28, Class:"10th", Grade:"A-", Attendance:"91%"}
+  ],
+  Teachers:[
+    {Name:"Mr. Ahmed", Class:"10th", Subject:"Math"},
+    {Name:"Mrs. Ali", Class:"9th", Subject:"English"},
+    {Name:"Mr. Khan", Class:"10th", Subject:"Science"},
+    {Name:"Ms. Zoya", Class:"11th", Subject:"Computer"},
+    {Name:"Mr. Usman", Class:"10th", Subject:"History"}
+  ],
+  Timetable:[
+    {Day:"Mon", Classes:"10th: Math, English; 9th: Science, PE"},
+    {Day:"Tue", Classes:"10th: Science, Computer; 9th: Math, History"},
+    {Day:"Wed", Classes:"10th: Math, English; 11th: Computer, PE"},
+    {Day:"Thu", Classes:"10th: History, Science; 9th: English, PE"},
+    {Day:"Fri", Classes:"10th: Math, Computer; 9th: History, Science"}
+  ],
+  Notices:[
+    "System maintenance on Sunday",
+    "New semester starts next week",
+    "Library closed on Monday",
+    "Annual Sports Day on Friday",
+    "Submit budget reports by Wednesday",
+    "Parent-Teacher meeting on Thursday"
+  ],
+  Reports:{
+    TotalStudents:6,
+    TotalTeachers:5,
+    AvgAttendance:"92%",
+    AvgGrades:"A-",
+    Messages:"All systems functioning properly"
+  }
+};
+
+function showProfile(){
+  document.getElementById("contentArea").innerHTML = `<h2>Profile</h2>
+    <table>
+      <tr><th>Name</th><td>${name}</td></tr>
+      <tr><th>Role</th><td>Admin</td></tr>
+      <tr><th>Total Students</th><td>${adminData.Students.length}</td></tr>
+      <tr><th>Total Teachers</th><td>${adminData.Teachers.length}</td></tr>
+    </table>`;
+}
+
+function manageStudents(){
+  var html="<h2>Manage Students</h2><table><tr><th>Name</th><th>Roll</th><th>Class</th><th>Grade</th><th>Attendance</th></tr>";
+  adminData.Students.forEach(s=>{ html+=`<tr><td>${s.Name}</td><td>${s.Roll}</td><td>${s.Class}</td><td>${s.Grade}</td><td>${s.Attendance}</td></tr>`; });
+  html+="</table>";
+  document.getElementById("contentArea").innerHTML = html;
+}
+
+function manageTeachers(){
+  var html="<h2>Manage Teachers</h2><table><tr><th>Name</th><th>Class</th><th>Subject</th></tr>";
+  adminData.Teachers.forEach(t=>{ html+=`<tr><td>${t.Name}</td><td>${t.Class}</td><td>${t.Subject}</td></tr>`; });
+  html+="</table>";
+  document.getElementById("contentArea").innerHTML = html;
+}
+
+function showReports(){
+  var r = adminData.Reports;
+  var html="<h2>Reports</h2><table>";
+  html+=`<tr><th>Total Students</th><td>${r.TotalStudents}</td></tr>`;
+  html+=`<tr><th>Total Teachers</th><td>${r.TotalTeachers}</td></tr>`;
+  html+=`<tr><th>Average Attendance</th><td>${r.AvgAttendance}</td></tr>`;
+  html+=`<tr><th>Average Grades</th><td>${r.AvgGrades}</td></tr>`;
+  html+=`<tr><th>Status</th><td>${r.Messages}</td></tr>`;
+  html+="</table>";
+  document.getElementById("contentArea").innerHTML = html;
+}
+
+function showTimetable(){
+  var table = `<h2>Timetable</h2><table><tr><th>Day</th><th>Classes & Subjects</th></tr>`;
+  adminData.Timetable.forEach(d=>{ table += `<tr><td>${d.Day}</td><td>${d.Classes}</td></tr>`; });
+  table += "</table>";
+  document.getElementById("contentArea").innerHTML = table;
+}
+
+function showNotices(){
+  var notices = adminData.Notices;
+  var html="<h2>Notices</h2><ul>";
+  notices.forEach(n => html+=`<li>${n}</li>`);
+  html+="</ul>";
+  document.getElementById("contentArea").innerHTML = html;
+}
+
+function logout(){ window.location.href="index.html"; }
+
+document.getElementById("contentArea").innerHTML = `<h2>Welcome, ${name}!</h2>
+<p>Select an option from the left menu to start managing the portal.</p>`;
+</script>
+
+</body>
+</html>

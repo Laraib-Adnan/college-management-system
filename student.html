@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { margin:0; font-family: Arial; background:#f0f2f5; }
+    .header { background:#2c3e50; color:white; padding:15px; text-align:center; font-size:24px; position:relative; }
+    .profile-top { position:absolute; right:20px; top:5px; display:flex; align-items:center; cursor:pointer; }
+    .profile-avatar-top { width:50px; height:50px; border-radius:50%; background:#e67e22; display:flex; align-items:center; justify-content:center; font-size:24px; color:white; box-shadow:0 2px 6px rgba(0,0,0,0.3); margin-right:10px; }
+    .profile-name-top { color:white; font-weight:bold; font-size:18px; }
+    .container { display:flex; height:calc(100vh - 60px); }
+    .sidebar { width:220px; background:#34495e; color:white; flex-direction:column; padding:20px; display:flex; }
+    .sidebar .avatar-container { display:flex; align-items:center; margin-bottom:20px; justify-content:center; flex-direction:column; }
+    .sidebar .avatar-container .profile-avatar { width:60px; height:60px; border-radius:50%; background:#3498db; display:flex; align-items:center; justify-content:center; font-size:24px; color:white; box-shadow:0 2px 6px rgba(0,0,0,0.3); margin-bottom:10px; }
+    .sidebar .avatar-container .profile-name { font-size:16px; font-weight:bold; text-align:center; }
+    .sidebar button{ margin-bottom:10px; padding:10px; border:none; background:#16a085; color:white; cursor:pointer; text-align:left; border-radius:5px; transition:0.3s; display:flex; align-items:center; }
+    .sidebar button i{ margin-right:10px; }
+    .sidebar button:hover{ background:#1abc9c; }
+    .content{ flex:1; padding:20px; overflow:auto; background:white; border-left:2px solid #ccc; }
+    table{ border-collapse: collapse; width:100%; margin-top:10px; }
+    table, th, td{ border:1px solid black; padding:8px; text-align:center; }
+    ul{ padding-left:20px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  College Management Portal
+  <div class="profile-top" onclick="showProfile()">
+    <div class="profile-avatar-top" id="avatarTop">S</div>
+    <div class="profile-name-top" id="profileNameTop">Sara Khan</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="sidebar">
+    <div class="avatar-container">
+      <div class="profile-avatar" id="sidebarAvatar">S</div>
+      <div class="profile-name" id="sidebarName">Sara Khan</div>
+    </div>
+    <button onclick="showProfile()"><i class="fas fa-user"></i> Profile</button>
+    <button onclick="showGrades()"><i class="fas fa-graduation-cap"></i> Grades</button>
+    <button onclick="showAttendance()"><i class="fas fa-calendar-check"></i> Attendance</button>
+    <button onclick="showTimetable()"><i class="fas fa-table"></i> Timetable</button>
+    <button onclick="showFee()"><i class="fas fa-dollar-sign"></i> Fee / Voucher</button>
+    <button onclick="showLibrary()"><i class="fas fa-book"></i> Library</button>
+    <button onclick="showNotices()"><i class="fas fa-bell"></i> Notices</button>
+    <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+  <div class="content" id="contentArea">
+    <h2>Welcome, Sara Khan!</h2>
+    <p>Select an option from the left menu to view your dashboard.</p>
+  </div>
+</div>
+
+<script>
+var name = "Sara Khan"; // demo current user
+document.getElementById("profileNameTop").innerText = name;
+document.getElementById("profileNameTop").innerText = name;
+document.getElementById("sidebarName").innerText = name;
+document.getElementById("avatarTop").innerText = name.charAt(0).toUpperCase();
+document.getElementById("sidebarAvatar").innerText = name.charAt(0).toUpperCase();
+
+// Demo data
+var studentData = {
+  "Sara Khan": {
+    Class:"10th Grade", Roll:"24",
+    Grades:{Math:95, English:90, Science:92, History:88, Computer:98},
+    Attendance:"92%",
+    Fee:{Total:1200,Paid:1000,Remaining:200},
+    Library:2,
+    Timetable:[
+      {Day:"Mon", Subjects:"Math, English, Computer"},
+      {Day:"Tue", Subjects:"Science, History"},
+      {Day:"Wed", Subjects:"Math, English"},
+      {Day:"Thu", Subjects:"Science, Computer"},
+      {Day:"Fri", Subjects:"History, PE"}
+    ],
+    Notices:["Exam on Friday","Holiday on Monday","Parent-Teacher meeting next week"]
+  },
+  "Ali Ahmed": {
+    Class:"10th Grade", Roll:"23",
+    Grades:{Math:90, English:85, Science:88, History:80, Computer:95},
+    Attendance:"95%",
+    Fee:{Total:1200,Paid:1000,Remaining:200},
+    Library:3,
+    Timetable:[
+      {Day:"Mon", Subjects:"Math, English, Computer"},
+      {Day:"Tue", Subjects:"Science, History"},
+      {Day:"Wed", Subjects:"Math, English"},
+      {Day:"Thu", Subjects:"Science, Computer"},
+      {Day:"Fri", Subjects:"History, PE"}
+    ],
+    Notices:["Exam on Friday","Library closed next Monday"]
+  }
+};
+
+// Functions
+function showProfile(){
+  var data = studentData[name];
+  document.getElementById("contentArea").innerHTML = `<h2>Profile</h2>
+    <table>
+      <tr><th>Name</th><td>${name}</td></tr>
+      <tr><th>Class</th><td>${data.Class}</td></tr>
+      <tr><th>Roll No</th><td>${data.Roll}</td></tr>
+    </table>`;
+}
+
+function showGrades(){
+  var grades = studentData[name].Grades;
+  var html = `<h2>Grades</h2><table><tr><th>Subject</th><th>Grade</th></tr>`;
+  for(var sub in grades){ html += `<tr><td>${sub}</td><td>${grades[sub]}</td></tr>`; }
+  html += `</table>`;
+  document.getElementById("contentArea").innerHTML = html;
+}
+
+function showAttendance(){
+  document.getElementById("contentArea").innerHTML = `<h2>Attendance</h2>
+    <table><tr><th>Attendance</th><td>${studentData[name].Attendance}</td></tr></table>`;
+}
+
+function showTimetable(){
+  var table = `<h2>Timetable</h2><table><tr><th>Day</th><th>Subjects</th></tr>`;
+  studentData[name].Timetable.forEach(d=>{ table += `<tr><td>${d.Day}</td><td>${d.Subjects}</td></tr>`; });
+  table += "</table>";
+  document.getElementById("contentArea").innerHTML = table;
+}
+
+function showFee(){
+  var fee = studentData[name].Fee;
+  document.getElementById("contentArea").innerHTML = `<h2>Fee / Voucher</h2>
+    <table>
+      <tr><th>Total Fee</th><td>${fee.Total}</td></tr>
+      <tr><th>Paid</th><td>${fee.Paid}</td></tr>
+      <tr><th>Remaining</th><td>${fee.Remaining}</td></tr>
+    </table>`;
+}
+
+function showLibrary(){
+  var lib = studentData[name].Library;
+  document.getElementById("contentArea").innerHTML = `<h2>Library</h2>
+    <table><tr><th>Books Issued</th><td>${lib}</td></tr></table>`;
+}
+
+function showNotices(){
+  var notices = studentData[name].Notices;
+  var html="<h2>Notices</h2><ul>";
+  notices.forEach(n => html+=`<li>${n}</li>`);
+  html+="</ul>";
+  document.getElementById("contentArea").innerHTML = html;
+}
+
+function logout(){
+  window.location.href="index.html";
+}
+
+// Load default welcome
+document.getElementById("contentArea").innerHTML = `<h2>Welcome, ${name}!</h2>
+<p>Select an option from the left menu to start exploring your dashboard.</p>`;
+</script>
+
+</body>
+</html>
